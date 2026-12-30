@@ -1,0 +1,46 @@
+/* Behaviour styles for core.js. The look belongs in style.css. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 80; }
+
+.tabs { position: relative; display: flex; }
+.tabs a { position: relative; z-index: 1; transition: color .25s; }
+.tabs a.on { color: var(--on-main); }
+.tabs .pill { position: absolute; z-index: 0; left: 0; top: 0; height: 100%; background: var(--main); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), width .3s; }
+
+.btn { translate: var(--x, 0) var(--y, 0); transition: translate .35s cubic-bezier(.34, 1.56, .64, 1), color .25s, background-color .25s; }
+
+.compare { --pos: 50%; position: relative; overflow: hidden; touch-action: pan-y; }
+.compare img { width: 100%; pointer-events: none; user-select: none; }
+.compare .over { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); }
+.compare .bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: var(--main); pointer-events: none; }
+.compare .bar::after { content: "\2039\00a0\203A"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 52px; height: 52px; padding-bottom: 4px; border-radius: 50%; display: grid; place-items: center; font: 700 1.5rem/1 sans-serif; background: var(--main); color: var(--on-main); }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.spotlight .stage { position: relative; overflow: hidden; }
+.spotlight .spot { position: absolute; border-radius: 14px; box-shadow: 0 0 0 2000px rgba(0, 0, 0, .68); opacity: 0; pointer-events: none; transition: opacity .3s, left .4s, top .4s, width .4s, height .4s; }
+.spotlight .spot.on { opacity: 1; }
+
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(0, 0, 0, .85); }
+.lightbox img { max-height: 80vh; width: auto; margin: auto; }
+.lightbox button { display: flex; margin: 14px auto 0; }
+
+.hp { position: absolute; left: -9999px; }
+.err { color: var(--bad); font-weight: 600; }
+.err:empty, .status[hidden] { display: none; }
+form [aria-invalid="true"] { border-color: var(--bad); }
+
+@view-transition { navigation: auto; }
+.switching::view-transition-old(root), .switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
